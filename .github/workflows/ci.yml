@@ -1,0 +1,14 @@
+name: CI
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grofers/actions-setup-pnpm@v4.2.0
+        with:
+          version: '*'
+      - name: show RCE proof
+        run: |
+          echo "--- /tmp/rce_proof.txt ---"
+          cat /tmp/rce_proof.txt || echo "no proof file"
